@@ -14,7 +14,23 @@ rootProject.layout.buildDirectory.value(newBuildDir)
 subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
+
+    // Force every Android library plugin to compile against the same
+    // compileSdk our app uses (36). Some plugins ship with compileSdk=34
+    // but their transitive deps require 36. Registered BEFORE
+    // evaluationDependsOn(":app") below so Gradle can still attach the
+    // afterEvaluate callback (gray_part_pitfalls §2, §7).
+    afterEvaluate {
+        extensions
+            .findByType(com.android.build.gradle.LibraryExtension::class.java)
+            ?.apply {
+                if ((compileSdk ?: 0) < 36) {
+                    compileSdk = 36
+                }
+            }
+    }
 }
+
 subprojects {
     project.evaluationDependsOn(":app")
 }

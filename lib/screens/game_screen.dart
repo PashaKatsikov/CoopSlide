@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../game/game_painter.dart';
 import '../game/level_data.dart';
+import '../lens/insight.dart';
 
 class GameScreen extends StatefulWidget {
   final LevelSpec level;
@@ -57,6 +58,8 @@ class _GameScreenState extends State<GameScreen>
     super.initState();
     _ticker = createTicker(_onTick)..start();
     _loadAssets();
+    Insight.screen('game');
+    Insight.tag('level', '${widget.level.index}');
   }
 
   Future<void> _loadAssets() async {

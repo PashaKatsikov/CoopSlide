@@ -1,0 +1,19 @@
+{
+  "project_info": {
+    "project_number": "PENDING",
+    "project_id": "coopslide-pending",
+    "storage_bucket": "coopslide-pending.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:PENDING:android:PENDING",
+        "android_client_info": { "package_name": "com.coopslide.coopslide" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "PENDING" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

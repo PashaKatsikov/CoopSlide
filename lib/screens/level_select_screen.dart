@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../game/level_data.dart';
+import '../lens/insight.dart';
 import 'game_screen.dart';
 
 class LevelSelectScreen extends StatefulWidget {
@@ -22,6 +23,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
     super.initState();
     _levels = buildLevels();
     _loadProgress();
+    Insight.screen('levels');
   }
 
   Future<void> _loadProgress() async {

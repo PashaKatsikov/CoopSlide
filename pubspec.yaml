@@ -1,7 +1,7 @@
 name: coopslide
-description: "Coop Slide - Chicken Golf Game"
+description: "Coop Slide — chicken golf arcade"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+4
 
 environment:
   sdk: ^3.12.2
@@ -11,14 +11,28 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  webview_flutter: ^4.10.0
-  shared_preferences: ^2.3.2
+
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.12.0
+  shared_preferences: ^2.5.3
+  connectivity_plus: ^7.1.0
+  appsflyer_sdk: ^6.17.1
+  firebase_core: ^4.10.0
+  firebase_messaging: ^16.3.0
+  firebase_app_check: ^0.4.4
+  flutter_local_notifications: ^22.0.0
+  flutter_secure_storage: ^10.2.0
+  device_info_plus: ^11.4.1
+  http: ^1.5.0
+  url_launcher: ^6.3.1
+  clarity_flutter: ^1.9.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.14.1
+  flutter_launcher_icons: ^0.14.4
+  image: ^4.9.1
 
 flutter:
   uses-material-design: true
@@ -32,24 +46,22 @@ flutter:
     - assets/fence.png
     - assets/hole.png
     - assets/hor_loading.jpg
+    - assets/Horizontal_Notifications_Screen.webp
+    - assets/Horizontal_Nowifi_Screen.webp
     - assets/icon.jpg
+    - assets/icon2.png
     - assets/mill.png
     - assets/trampoline.png
     - assets/vertical_loading.jpg
+    - assets/Vertical_Notifications_Screen.webp
+    - assets/Vertical_Nowifi_Screen.webp
     - assets/water.png
 
 flutter_launcher_icons:
   android: "ic_launcher"
   ios: false
-  image_path: "assets/icon.jpg"
+  image_path: "assets/icon2.png"
   min_sdk_android: 21
-  # Grass green matching the corners of the icon so the padding around the
-  # foreground blends in visually.
   adaptive_icon_background: "#7ACB3E"
-  adaptive_icon_foreground: "assets/icon.jpg"
-  # 18% inset — this shrinks the foreground to ~64% of the 108dp layer, which
-  # inscribes inside a full-circle launcher mask (108/√2 ≈ 76dp). Result: the
-  # entire icon image is ALWAYS visible under any launcher shape (circle,
-  # squircle, teardrop, rounded square). The extra green space around it comes
-  # from adaptive_icon_background and matches the icon's grass.
-  adaptive_icon_foreground_inset: 18
+  adaptive_icon_foreground: "assets/icon2.png"
+  adaptive_icon_foreground_inset: 16
